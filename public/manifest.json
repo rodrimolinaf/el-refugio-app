@@ -1,0 +1,13 @@
+{
+  "name": "El Refugio — Proveedores",
+  "short_name": "El Refugio",
+  "description": "Gestión de cuentas corrientes, remitos y pedidos de proveedores.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#FBF6EE",
+  "theme_color": "#7B241C",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
