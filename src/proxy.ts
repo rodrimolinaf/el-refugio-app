@@ -16,6 +16,8 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Todo lo que no sea /login, /api/auth, o assets estáticos requiere sesión.
-  matcher: ["/((?!login|api/auth|_next/static|_next/image|favicon.ico|manifest.json|icons).*)"],
+  // Todo lo que no sea /login, /setup, /api/auth, /api/setup, o assets estáticos requiere sesión.
+  matcher: [
+    "/((?!login|setup|api/auth|api/setup|_next/static|_next/image|favicon.ico|manifest.json|icons).*)",
+  ],
 };
