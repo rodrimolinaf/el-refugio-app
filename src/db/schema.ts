@@ -82,6 +82,10 @@ export const providers = pgTable("providers", {
 
   activo: boolean("activo").notNull().default(true),
   notas: text("notas"),
+  // Instrucciones para la IA que lee remitos de este proveedor: cómo interpretar su formato
+  // particular (ej. "declara cajones de 12 unidades, multiplicar cantidad x 12"). Se edita a
+  // mano desde /proveedores y se suma al prompt de extracción — así la lectura mejora con el uso.
+  instruccionesExtraccion: text("instrucciones_extraccion"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 

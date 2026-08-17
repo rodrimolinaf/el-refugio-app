@@ -8,6 +8,13 @@
       "when": 1786727144313,
       "tag": "0000_purple_shockwave",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1786973315489,
+      "tag": "0001_classy_komodo",
+      "breakpoints": true
     }
   ]
 }

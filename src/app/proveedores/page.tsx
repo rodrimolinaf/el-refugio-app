@@ -1,10 +1,16 @@
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 import { db } from "@/db";
 import { Header } from "@/components/header";
 import { getSaldosPorProveedor, formatMoney } from "@/lib/saldo";
+import { InstruccionesIA } from "./instrucciones-ia";
 
 export const dynamic = "force-dynamic";
 
 export default async function ProveedoresPage() {
+  const session = await getServerSession(authOptions);
+  const isAdmin = session?.user?.role === "ADMIN";
+
   const [allProviders, saldos] = await Promise.all([
     db.query.providers.findMany({
       with: { products: true },
@@ -43,6 +49,9 @@ export default async function ProveedoresPage() {
                     </li>
                   ))}
                 </ul>
+              )}
+              {isAdmin && (
+                <InstruccionesIA providerId={p.id} valorInicial={p.instruccionesExtraccion} />
               )}
             </li>
           );
